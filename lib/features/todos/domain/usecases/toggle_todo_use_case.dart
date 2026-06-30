@@ -8,7 +8,10 @@ class ToggleTodoUseCase {
 
   ToggleTodoUseCase(this.repository);
 
-  Future<Either<Failure, Todo>> call({required String id, required bool isCompleted}) {
+  Future<Either<Failure, Todo>> call({
+    required String id,
+    required bool isCompleted,
+  }) {
     return repository.toggleTodo(id: id, isCompleted: isCompleted);
   }
 }

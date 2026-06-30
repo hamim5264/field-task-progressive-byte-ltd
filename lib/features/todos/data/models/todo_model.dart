@@ -17,8 +17,12 @@ class TodoModel extends Todo {
       title: json['title'] ?? '',
       description: json['description'] ?? '',
       isCompleted: json['is_completed'] ?? json['isCompleted'] ?? false,
-      updatedAt: json['updated_at'] ?? json['updatedAt'] ?? DateTime.now().toIso8601String(),
-      dueAt: json['due_at'] ?? json['dueAt'] ?? DateTime.now().toIso8601String(),
+      updatedAt:
+          json['updated_at'] ??
+          json['updatedAt'] ??
+          DateTime.now().toIso8601String(),
+      dueAt:
+          json['due_at'] ?? json['dueAt'] ?? DateTime.now().toIso8601String(),
     );
   }
 

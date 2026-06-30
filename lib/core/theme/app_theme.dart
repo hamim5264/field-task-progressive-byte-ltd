@@ -12,7 +12,6 @@ class AppTheme {
       colorScheme: const ColorScheme.dark(
         primary: AppColors.theme,
         secondary: AppColors.theme,
-        background: AppColors.dark,
         surface: AppColors.darkCard,
         error: AppColors.error,
       ),
@@ -28,11 +27,26 @@ class AppTheme {
         ),
       ),
       textTheme: const TextTheme(
-        headlineLarge: TextStyle(fontFamily: 'Inter', color: AppColors.darkText, fontWeight: FontWeight.bold),
-        headlineMedium: TextStyle(fontFamily: 'Inter', color: AppColors.darkText, fontWeight: FontWeight.bold),
-        titleLarge: TextStyle(fontFamily: 'Inter', color: AppColors.darkText, fontWeight: FontWeight.bold),
+        headlineLarge: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.darkText,
+          fontWeight: FontWeight.bold,
+        ),
+        headlineMedium: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.darkText,
+          fontWeight: FontWeight.bold,
+        ),
+        titleLarge: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.darkText,
+          fontWeight: FontWeight.bold,
+        ),
         bodyLarge: TextStyle(fontFamily: 'Inter', color: AppColors.darkText),
-        bodyMedium: TextStyle(fontFamily: 'Inter', color: AppColors.darkTextSecondary),
+        bodyMedium: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.darkTextSecondary,
+        ),
       ),
     );
   }
@@ -47,7 +61,6 @@ class AppTheme {
       colorScheme: const ColorScheme.light(
         primary: AppColors.theme,
         secondary: AppColors.theme,
-        background: AppColors.light,
         surface: AppColors.lightCard,
         error: AppColors.error,
       ),
@@ -63,11 +76,26 @@ class AppTheme {
         ),
       ),
       textTheme: const TextTheme(
-        headlineLarge: TextStyle(fontFamily: 'Inter', color: AppColors.lightText, fontWeight: FontWeight.bold),
-        headlineMedium: TextStyle(fontFamily: 'Inter', color: AppColors.lightText, fontWeight: FontWeight.bold),
-        titleLarge: TextStyle(fontFamily: 'Inter', color: AppColors.lightText, fontWeight: FontWeight.bold),
+        headlineLarge: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.lightText,
+          fontWeight: FontWeight.bold,
+        ),
+        headlineMedium: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.lightText,
+          fontWeight: FontWeight.bold,
+        ),
+        titleLarge: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.lightText,
+          fontWeight: FontWeight.bold,
+        ),
         bodyLarge: TextStyle(fontFamily: 'Inter', color: AppColors.lightText),
-        bodyMedium: TextStyle(fontFamily: 'Inter', color: AppColors.lightTextSecondary),
+        bodyMedium: TextStyle(
+          fontFamily: 'Inter',
+          color: AppColors.lightTextSecondary,
+        ),
       ),
     );
   }

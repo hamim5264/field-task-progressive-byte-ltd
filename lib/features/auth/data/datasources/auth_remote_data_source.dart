@@ -3,9 +3,19 @@ import '../../../../core/api/api_client.dart';
 import '../models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<Map<String, dynamic>> login({required String email, required String password});
-  Future<UserModel> register({required String email, required String password, required String fullName});
+  Future<Map<String, dynamic>> login({
+    required String email,
+    required String password,
+  });
+
+  Future<UserModel> register({
+    required String email,
+    required String password,
+    required String fullName,
+  });
+
   Future<UserModel> getCurrentUser();
+
   Future<void> logout();
 }
 
@@ -15,7 +25,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   AuthRemoteDataSourceImpl(this.apiClient);
 
   @override
-  Future<Map<String, dynamic>> login({required String email, required String password}) async {
+  Future<Map<String, dynamic>> login({
+    required String email,
+    required String password,
+  }) async {
     try {
       final response = await apiClient.dio.post(
         '/api/v1/auth/login',
@@ -23,28 +36,35 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
 
       final data = response.data;
-      // Depending on API response shape, extract accessToken & refreshToken
       final payload = data['data'] ?? data;
       return payload;
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? e.response?.data?['error'] ?? 'Login failed. Please check credentials.');
+      throw Exception(
+        e.response?.data?['message'] ??
+            e.response?.data?['error'] ??
+            'Login failed. Please check credentials.',
+      );
     }
   }
 
   @override
-  Future<UserModel> register({required String email, required String password, required String fullName}) async {
+  Future<UserModel> register({
+    required String email,
+    required String password,
+    required String fullName,
+  }) async {
     try {
       final response = await apiClient.dio.post(
         '/api/v1/auth/register',
-        data: {
-          'email': email,
-          'password': password,
-          'full_name': fullName,
-        },
+        data: {'email': email, 'password': password, 'full_name': fullName},
       );
       return UserModel.fromJson(response.data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? e.response?.data?['error'] ?? 'Registration failed.');
+      throw Exception(
+        e.response?.data?['message'] ??
+            e.response?.data?['error'] ??
+            'Registration failed.',
+      );
     }
   }
 
@@ -54,7 +74,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       final response = await apiClient.dio.get('/api/v1/me');
       return UserModel.fromJson(response.data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? e.response?.data?['error'] ?? 'Failed to get user profile.');
+      throw Exception(
+        e.response?.data?['message'] ??
+            e.response?.data?['error'] ??
+            'Failed to get user profile.',
+      );
     }
   }
 
@@ -62,8 +86,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   Future<void> logout() async {
     try {
       await apiClient.dio.post('/api/v1/auth/logout');
-    } catch (_) {
-      // Even if network call fails, we proceed with local logout.
-    }
+    } catch (_) {}
   }
 }

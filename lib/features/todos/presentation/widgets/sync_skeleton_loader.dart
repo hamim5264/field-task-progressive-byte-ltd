@@ -15,11 +15,9 @@ class SyncSkeletonLoader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Title skeleton
           const ShimmerPlaceholder(width: 100, height: 28),
           const SizedBox(height: 24),
 
-          // Offline Warning Banner Skeleton
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -29,7 +27,11 @@ class SyncSkeletonLoader extends StatelessWidget {
             ),
             child: const Row(
               children: [
-                ShimmerPlaceholder(width: 24, height: 24, borderRadius: BorderRadius.all(Radius.circular(12))),
+                ShimmerPlaceholder(
+                  width: 24,
+                  height: 24,
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
                 SizedBox(width: 12),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +46,6 @@ class SyncSkeletonLoader extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          // Pending Changes Card Skeleton
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -54,7 +55,11 @@ class SyncSkeletonLoader extends StatelessWidget {
             ),
             child: const Row(
               children: [
-                ShimmerPlaceholder(width: 44, height: 44, borderRadius: BorderRadius.all(Radius.circular(12))),
+                ShimmerPlaceholder(
+                  width: 44,
+                  height: 44,
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
                 SizedBox(width: 16),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,11 +74,9 @@ class SyncSkeletonLoader extends StatelessWidget {
           ),
           const SizedBox(height: 28),
 
-          // Waiting to upload section header
           const ShimmerPlaceholder(width: 130, height: 12),
           const SizedBox(height: 16),
 
-          // List item card skeletons
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -84,12 +87,18 @@ class SyncSkeletonLoader extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isDark ? AppColors.darkCard : Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: isDark ? null : Border.all(color: Colors.grey.shade100),
+                  border: isDark
+                      ? null
+                      : Border.all(color: Colors.grey.shade100),
                 ),
                 padding: const EdgeInsets.all(16),
                 child: const Row(
                   children: [
-                    ShimmerPlaceholder(width: 40, height: 40, borderRadius: BorderRadius.all(Radius.circular(8))),
+                    ShimmerPlaceholder(
+                      width: 40,
+                      height: 40,
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
                     SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -101,7 +110,11 @@ class SyncSkeletonLoader extends StatelessWidget {
                         ],
                       ),
                     ),
-                    ShimmerPlaceholder(width: 70, height: 20, borderRadius: BorderRadius.all(Radius.circular(8))),
+                    ShimmerPlaceholder(
+                      width: 70,
+                      height: 20,
+                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                    ),
                   ],
                 ),
               );
@@ -109,8 +122,11 @@ class SyncSkeletonLoader extends StatelessWidget {
           ),
           const SizedBox(height: 32),
 
-          // Sync now button skeleton
-          const ShimmerPlaceholder(width: double.infinity, height: 50, borderRadius: BorderRadius.all(Radius.circular(12))),
+          const ShimmerPlaceholder(
+            width: double.infinity,
+            height: 50,
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
         ],
       ),
     );

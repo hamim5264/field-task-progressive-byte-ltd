@@ -11,7 +11,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
@@ -26,16 +27,21 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     );
 
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.6, curve: Curves.easeOut)),
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
+      ),
     );
 
     _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.6, curve: Curves.easeOutBack)),
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.0, 0.6, curve: Curves.easeOutBack),
+      ),
     );
 
     _controller.forward();
-    
-    // Wait for a minimum animation period of 2 seconds
+
     Future.delayed(const Duration(milliseconds: 2000), () {
       if (mounted) {
         setState(() {
@@ -64,12 +70,14 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         _checkAndNavigate();
       },
       child: Scaffold(
-        backgroundColor: AppColors.dark, // Keep splash dark & premium as requested
+        backgroundColor: isDark ? AppColors.dark : Colors.white,
         body: Center(
           child: AnimatedBuilder(
             animation: _controller,
@@ -92,7 +100,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                         height: 36,
                         child: CircularProgressIndicator(
                           strokeWidth: 3.5,
-                          valueColor: AlwaysStoppedAnimation<Color>(AppColors.theme),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            AppColors.theme,
+                          ),
                         ),
                       ),
                     ],

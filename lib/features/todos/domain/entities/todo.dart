@@ -5,7 +5,7 @@ class Todo {
   final bool isCompleted;
   final String updatedAt;
   final String dueAt;
-  final bool isPendingSync; // Custom flag to indicate item was updated offline
+  final bool isPendingSync;
 
   const Todo({
     required this.id,

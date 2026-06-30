@@ -6,11 +6,7 @@ class TodoItemTile extends StatelessWidget {
   final Todo todo;
   final ValueChanged<bool?> onChanged;
 
-  const TodoItemTile({
-    super.key,
-    required this.todo,
-    required this.onChanged,
-  });
+  const TodoItemTile({super.key, required this.todo, required this.onChanged});
 
   String _formatTime(String isoString) {
     try {
@@ -38,7 +34,7 @@ class TodoItemTile extends StatelessWidget {
         border: isDark ? null : Border.all(color: Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
+            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -48,32 +44,32 @@ class TodoItemTile extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Custom Rounded Rectangle Checkbox
           GestureDetector(
             onTap: () => onChanged(!todo.isCompleted),
             child: Container(
               margin: const EdgeInsets.only(top: 2),
               decoration: BoxDecoration(
-                color: todo.isCompleted ? const Color(0xFF10B981) : Colors.transparent,
+                color: todo.isCompleted
+                    ? const Color(0xFF10B981)
+                    : Colors.transparent,
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: todo.isCompleted ? const Color(0xFF10B981) : (isDark ? const Color(0xFF334155) : Colors.grey.shade300),
+                  color: todo.isCompleted
+                      ? const Color(0xFF10B981)
+                      : (isDark
+                            ? const Color(0xFF334155)
+                            : Colors.grey.shade300),
                   width: 2,
                 ),
               ),
               width: 24,
               height: 24,
               child: todo.isCompleted
-                  ? const Icon(
-                      Icons.check,
-                      color: Colors.white,
-                      size: 14,
-                    )
+                  ? const Icon(Icons.check, color: Colors.white, size: 14)
                   : null,
             ),
           ),
           const SizedBox(width: 14),
-          // Title, Description and Metadata
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,9 +80,13 @@ class TodoItemTile extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     fontFamily: 'Inter',
-                    decoration: todo.isCompleted ? TextDecoration.lineThrough : null,
+                    decoration: todo.isCompleted
+                        ? TextDecoration.lineThrough
+                        : null,
                     color: todo.isCompleted
-                        ? (isDark ? const Color(0xFF475569) : Colors.grey.shade400)
+                        ? (isDark
+                              ? const Color(0xFF475569)
+                              : Colors.grey.shade400)
                         : (isDark ? Colors.white : Colors.black),
                   ),
                 ),
@@ -97,22 +97,24 @@ class TodoItemTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontFamily: 'Inter',
-                      color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                      color: isDark
+                          ? const Color(0xFF94A3B8)
+                          : const Color(0xFF64748B),
                     ),
                   ),
                 ],
                 const SizedBox(height: 12),
-                // Time & Status Row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Done / Due Time
                     Row(
                       children: [
                         Icon(
                           Icons.access_time_rounded,
                           size: 14,
-                          color: isDark ? const Color(0xFF64748B) : Colors.grey.shade400,
+                          color: isDark
+                              ? const Color(0xFF64748B)
+                              : Colors.grey.shade400,
                         ),
                         const SizedBox(width: 4),
                         Text(
@@ -123,12 +125,13 @@ class TodoItemTile extends StatelessWidget {
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             fontFamily: 'Inter',
-                            color: isDark ? const Color(0xFF64748B) : Colors.grey.shade500,
+                            color: isDark
+                                ? const Color(0xFF64748B)
+                                : Colors.grey.shade500,
                           ),
                         ),
                       ],
                     ),
-                    // Status Badge
                     Row(
                       children: [
                         if (todo.isPendingSync) ...[
@@ -142,18 +145,27 @@ class TodoItemTile extends StatelessWidget {
                         Container(
                           decoration: BoxDecoration(
                             color: todo.isCompleted
-                                ? const Color(0xFF10B981).withOpacity(0.12)
-                                : const Color(0xFFF59E0B).withOpacity(0.12),
+                                ? const Color(
+                                    0xFF10B981,
+                                  ).withValues(alpha: 0.12)
+                                : const Color(
+                                    0xFFF59E0B,
+                                  ).withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           child: Text(
                             todo.isCompleted ? 'Completed' : 'Pending',
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                               fontFamily: 'Inter',
-                              color: todo.isCompleted ? const Color(0xFF10B981) : const Color(0xFFF59E0B),
+                              color: todo.isCompleted
+                                  ? const Color(0xFF10B981)
+                                  : const Color(0xFFF59E0B),
                             ),
                           ),
                         ),

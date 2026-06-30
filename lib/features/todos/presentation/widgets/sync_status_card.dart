@@ -40,13 +40,15 @@ class SyncStatusCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            isOffline 
+            isOffline
                 ? 'Changes will be saved locally and synced when you are online.'
                 : 'All updates are synced with the live server database.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 13,
-              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+              color: isDark
+                  ? AppColors.darkTextSecondary
+                  : AppColors.lightTextSecondary,
             ),
           ),
         ],

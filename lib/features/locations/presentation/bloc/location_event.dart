@@ -38,5 +38,6 @@ class UpdateLocationSubmittedEvent extends LocationEvent {
 
 class DeleteLocationEvent extends LocationEvent {
   final String id;
+
   const DeleteLocationEvent(this.id);
 }

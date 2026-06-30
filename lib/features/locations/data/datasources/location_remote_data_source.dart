@@ -4,12 +4,14 @@ import '../models/location_model.dart';
 
 abstract class LocationRemoteDataSource {
   Future<List<LocationModel>> getLocations();
+
   Future<LocationModel> addLocation({
     required String name,
     required double latitude,
     required double longitude,
     required double radiusM,
   });
+
   Future<LocationModel> updateLocation({
     required String id,
     required String name,
@@ -18,6 +20,7 @@ abstract class LocationRemoteDataSource {
     required double radiusM,
     required bool isActive,
   });
+
   Future<void> deleteLocation(String id);
 }
 
@@ -33,7 +36,11 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       final List<dynamic> data = response.data['data'] ?? response.data;
       return data.map((json) => LocationModel.fromJson(json)).toList();
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? e.response?.data?['error'] ?? 'Failed to load locations.');
+      throw Exception(
+        e.response?.data?['message'] ??
+            e.response?.data?['error'] ??
+            'Failed to load locations.',
+      );
     }
   }
 
@@ -57,7 +64,11 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       final dynamic data = response.data['data'] ?? response.data;
       return LocationModel.fromJson(data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? e.response?.data?['error'] ?? 'Failed to add location.');
+      throw Exception(
+        e.response?.data?['message'] ??
+            e.response?.data?['error'] ??
+            'Failed to add location.',
+      );
     }
   }
 
@@ -84,7 +95,11 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
       final dynamic data = response.data['data'] ?? response.data;
       return LocationModel.fromJson(data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? e.response?.data?['error'] ?? 'Failed to update location.');
+      throw Exception(
+        e.response?.data?['message'] ??
+            e.response?.data?['error'] ??
+            'Failed to update location.',
+      );
     }
   }
 
@@ -93,7 +108,11 @@ class LocationRemoteDataSourceImpl implements LocationRemoteDataSource {
     try {
       await apiClient.dio.delete('/api/v1/locations/$id');
     } on DioException catch (e) {
-      throw Exception(e.response?.data?['message'] ?? e.response?.data?['error'] ?? 'Failed to delete location.');
+      throw Exception(
+        e.response?.data?['message'] ??
+            e.response?.data?['error'] ??
+            'Failed to delete location.',
+      );
     }
   }
 }

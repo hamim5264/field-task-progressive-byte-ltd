@@ -18,7 +18,9 @@ class SyncQueueList extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: isDark ? AppColors.darkCard.withOpacity(0.5) : Colors.grey.shade50,
+          color: isDark
+              ? AppColors.darkCard.withValues(alpha: 0.5)
+              : Colors.grey.shade50,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
@@ -26,14 +28,18 @@ class SyncQueueList extends StatelessWidget {
             Icon(
               Icons.check_circle_outline_rounded,
               size: 32,
-              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+              color: isDark
+                  ? AppColors.darkTextSecondary
+                  : AppColors.lightTextSecondary,
             ),
             const SizedBox(height: 12),
             Text(
               'Everything is up to date!',
               style: TextStyle(
                 fontSize: 14,
-                color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.lightTextSecondary,
               ),
             ),
           ],
@@ -55,7 +61,9 @@ class SyncQueueList extends StatelessWidget {
           ),
           child: ListTile(
             leading: Icon(
-              todo.isCompleted ? Icons.check_box : Icons.check_box_outline_blank,
+              todo.isCompleted
+                  ? Icons.check_box
+                  : Icons.check_box_outline_blank,
               color: AppColors.theme,
             ),
             title: Text(

@@ -10,15 +10,17 @@ class LocalStorage {
 
   static Future<void> init() async {
     await Hive.initFlutter();
-    // Open boxes for local data caching
     await Hive.openBox('settings');
     await Hive.openBox('todos_cache');
     await Hive.openBox('todos_sync_queue');
     await Hive.openBox('locations_cache');
+    await Hive.openBox('notifications_history');
   }
 
-  // --- Secure Storage (Tokens) ---
-  Future<void> saveTokens({required String accessToken, required String refreshToken}) async {
+  Future<void> saveTokens({
+    required String accessToken,
+    required String refreshToken,
+  }) async {
     await _secureStorage.write(key: _accessTokenKey, value: accessToken);
     await _secureStorage.write(key: _refreshTokenKey, value: refreshToken);
   }
@@ -36,7 +38,6 @@ class LocalStorage {
     await _secureStorage.delete(key: _refreshTokenKey);
   }
 
-  // --- Hive Settings Cache ---
   Box get _settingsBox => Hive.box('settings');
 
   Future<void> saveUserProfile(Map<String, dynamic> userJson) async {
@@ -54,14 +55,14 @@ class LocalStorage {
   }
 
   bool isNotificationsEnabled() {
-    return _settingsBox.get('notifications_enabled', defaultValue: true) as bool;
+    return _settingsBox.get('notifications_enabled', defaultValue: true)
+        as bool;
   }
 
   Future<void> setNotificationsEnabled(bool enabled) async {
     await _settingsBox.put('notifications_enabled', enabled);
   }
 
-  // --- Hive Todos Cache ---
   Box get _todosCacheBox => Hive.box('todos_cache');
 
   Future<void> cacheTodos(List<dynamic> todosJsonList) async {
@@ -72,11 +73,13 @@ class LocalStorage {
     return _todosCacheBox.get('list', defaultValue: []) as List<dynamic>;
   }
 
-  // --- Hive Todos Sync Queue (for Offline updates) ---
   Box get _todosSyncQueueBox => Hive.box('todos_sync_queue');
 
-  Future<void> enqueueSyncAction(String todoId, bool isCompleted, String updatedAt) async {
-    // If the same todo is updated multiple times while offline, overwrite with latest state
+  Future<void> enqueueSyncAction(
+    String todoId,
+    bool isCompleted,
+    String updatedAt,
+  ) async {
     await _todosSyncQueueBox.put(todoId, {
       'todo_id': todoId,
       'is_completed': isCompleted,
@@ -103,7 +106,6 @@ class LocalStorage {
     await _todosSyncQueueBox.delete(todoId);
   }
 
-  // --- Hive Locations Cache ---
   Box get _locationsCacheBox => Hive.box('locations_cache');
 
   Future<void> cacheLocations(List<dynamic> locationsJsonList) async {
@@ -120,5 +122,30 @@ class LocalStorage {
 
   Future<void> clearLocationsCache() async {
     await _locationsCacheBox.clear();
+  }
+
+  String getThemeMode() {
+    return _settingsBox.get('theme_mode', defaultValue: 'system') as String;
+  }
+
+  Future<void> setThemeMode(String mode) async {
+    await _settingsBox.put('theme_mode', mode);
+  }
+
+  Box get _notificationsHistoryBox => Hive.box('notifications_history');
+
+  Future<void> cacheNotification(Map<String, dynamic> notification) async {
+    final list = getNotifications();
+    list.insert(0, notification);
+    await _notificationsHistoryBox.put('list', list);
+  }
+
+  List<dynamic> getNotifications() {
+    return _notificationsHistoryBox.get('list', defaultValue: [])
+        as List<dynamic>;
+  }
+
+  Future<void> clearNotifications() async {
+    await _notificationsHistoryBox.clear();
   }
 }

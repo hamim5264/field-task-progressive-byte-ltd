@@ -16,7 +16,11 @@ class LocationModel extends Location {
       locationName: json['location_name'] ?? json['locationName'] ?? '',
       latitude: double.tryParse(json['latitude']?.toString() ?? '') ?? 0.0,
       longitude: double.tryParse(json['longitude']?.toString() ?? '') ?? 0.0,
-      radiusM: double.tryParse(json['radius_m']?.toString() ?? json['radius']?.toString() ?? '') ?? 100.0,
+      radiusM:
+          double.tryParse(
+            json['radius_m']?.toString() ?? json['radius']?.toString() ?? '',
+          ) ??
+          100.0,
       isActive: json['is_active'] ?? json['isActive'] ?? true,
     );
   }

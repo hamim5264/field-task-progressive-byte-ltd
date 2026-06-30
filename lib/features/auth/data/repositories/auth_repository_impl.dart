@@ -19,19 +19,32 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
-  Future<Either<Failure, User>> login({required String email, required String password}) async {
+  Future<Either<Failure, User>> login({
+    required String email,
+    required String password,
+  }) async {
     try {
       if (!await networkInfo.isConnected) {
-        return const Left(NetworkFailure('No internet connection. Cannot log in.'));
+        return const Left(
+          NetworkFailure('No internet connection. Cannot log in.'),
+        );
       }
-      
-      final payload = await remoteDataSource.login(email: email, password: password);
-      
-      final accessToken = payload['access_token'] ?? payload['accessToken'] ?? '';
-      final refreshToken = payload['refresh_token'] ?? payload['refreshToken'] ?? '';
-      
+
+      final payload = await remoteDataSource.login(
+        email: email,
+        password: password,
+      );
+
+      final accessToken =
+          payload['access_token'] ?? payload['accessToken'] ?? '';
+      final refreshToken =
+          payload['refresh_token'] ?? payload['refreshToken'] ?? '';
+
       if (accessToken.isNotEmpty) {
-        await localStorage.saveTokens(accessToken: accessToken, refreshToken: refreshToken);
+        await localStorage.saveTokens(
+          accessToken: accessToken,
+          refreshToken: refreshToken,
+        );
       }
 
       final userModel = UserModel.fromJson(payload);
@@ -44,13 +57,23 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, User>> register({required String email, required String password, required String fullName}) async {
+  Future<Either<Failure, User>> register({
+    required String email,
+    required String password,
+    required String fullName,
+  }) async {
     try {
       if (!await networkInfo.isConnected) {
-        return const Left(NetworkFailure('No internet connection. Cannot register.'));
+        return const Left(
+          NetworkFailure('No internet connection. Cannot register.'),
+        );
       }
-      
-      final userModel = await remoteDataSource.register(email: email, password: password, fullName: fullName);
+
+      final userModel = await remoteDataSource.register(
+        email: email,
+        password: password,
+        fullName: fullName,
+      );
       return Right(userModel);
     } catch (e) {
       return Left(ServerFailure(e.toString()));
@@ -62,14 +85,13 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       await remoteDataSource.logout();
     } catch (_) {}
-    
-    // Clear local storage regardless of API call outcome
+
     await localStorage.clearTokens();
     await localStorage.clearUserProfile();
     await localStorage.clearSyncQueue();
     await localStorage.clearTodosCache();
     await localStorage.clearLocationsCache();
-    
+
     return const Right(null);
   }
 
@@ -81,15 +103,15 @@ class AuthRepositoryImpl implements AuthRepository {
         await localStorage.saveUserProfile(userModel.toJson());
         return Right(userModel);
       } else {
-        // Read from local cache
         final userJson = localStorage.getUserProfile();
         if (userJson != null) {
           return Right(UserModel.fromJson(userJson));
         }
-        return const Left(CacheFailure('No cached profile found and device is offline.'));
+        return const Left(
+          CacheFailure('No cached profile found and device is offline.'),
+        );
       }
     } catch (e) {
-      // Fallback to cache if server fails
       final userJson = localStorage.getUserProfile();
       if (userJson != null) {
         return Right(UserModel.fromJson(userJson));

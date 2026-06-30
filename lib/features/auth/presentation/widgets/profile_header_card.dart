@@ -26,10 +26,13 @@ class ProfileHeaderCard extends StatelessWidget {
 
   String _formatRole(String role) {
     if (role.isEmpty) return 'Field User';
-    return role.split('_').map((word) {
-      if (word.isEmpty) return '';
-      return '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}';
-    }).join(' ');
+    return role
+        .split('_')
+        .map((word) {
+          if (word.isEmpty) return '';
+          return '${word[0].toUpperCase()}${word.substring(1).toLowerCase()}';
+        })
+        .join(' ');
   }
 
   @override
@@ -42,7 +45,7 @@ class ProfileHeaderCard extends StatelessWidget {
         border: isDark ? null : Border.all(color: Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
+            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -55,7 +58,7 @@ class ProfileHeaderCard extends StatelessWidget {
             radius: 40,
             backgroundColor: isDark
                 ? const Color(0xFF134E4A)
-                : const Color(0xFF2DD4BF).withOpacity(0.12),
+                : const Color(0xFF2DD4BF).withValues(alpha: 0.12),
             child: Text(
               _getInitials(name),
               style: const TextStyle(
@@ -90,7 +93,7 @@ class ProfileHeaderCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: isDark
                   ? const Color(0xFF134E4A)
-                  : const Color(0xFF2DD4BF).withOpacity(0.12),
+                  : const Color(0xFF2DD4BF).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(100),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -100,7 +103,9 @@ class ProfileHeaderCard extends StatelessWidget {
                 Icon(
                   Icons.verified_user_outlined,
                   size: 14,
-                  color: isDark ? const Color(0xFF2DD4BF) : const Color(0xFF0F766E),
+                  color: isDark
+                      ? const Color(0xFF2DD4BF)
+                      : const Color(0xFF0F766E),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -109,7 +114,9 @@ class ProfileHeaderCard extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     fontFamily: 'Inter',
-                    color: isDark ? const Color(0xFF2DD4BF) : const Color(0xFF0F766E),
+                    color: isDark
+                        ? const Color(0xFF2DD4BF)
+                        : const Color(0xFF0F766E),
                   ),
                 ),
               ],

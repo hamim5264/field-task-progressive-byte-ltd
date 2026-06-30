@@ -11,34 +11,31 @@ class GeofenceVisualizer extends StatelessWidget {
     return Container(
       height: 200,
       decoration: BoxDecoration(
-        color: AppColors.theme.withOpacity(0.05),
+        color: AppColors.theme.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.theme.withOpacity(0.2), width: 1.5),
+        border: Border.all(
+          color: AppColors.theme.withValues(alpha: 0.2),
+          width: 1.5,
+        ),
       ),
       child: Center(
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // Outer pulsing circle indicator
             AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               width: 140 * (radiusM / 200).clamp(0.5, 1.2),
               height: 140 * (radiusM / 200).clamp(0.5, 1.2),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.theme.withOpacity(0.15),
+                color: AppColors.theme.withValues(alpha: 0.15),
                 border: Border.all(color: AppColors.theme, width: 2),
               ),
             ),
-            // Pin icon
             const Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.location_on,
-                  color: AppColors.theme,
-                  size: 44,
-                ),
+                Icon(Icons.location_on, color: AppColors.theme, size: 44),
                 SizedBox(height: 4),
                 Text(
                   'Center Point',

@@ -29,18 +29,18 @@ class _LoginScreenState extends State<LoginScreen> {
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<AuthBloc>().add(
-            LoginSubmittedEvent(
-              email: _emailController.text.trim(),
-              password: _passwordController.text,
-            ),
-          );
+        LoginSubmittedEvent(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        ),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Scaffold(
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
@@ -60,13 +60,15 @@ class _LoginScreenState extends State<LoginScreen> {
             Navigator.of(context).pushReplacementNamed('/dashboard');
           } else if (state is AuthErrorState) {
             debugPrint('AuthBloc Error: ${state.message}');
-            
+
             String displayMessage = state.message;
-            if (displayMessage.contains('INVALID_CREDENTIALS') || 
+            if (displayMessage.contains('INVALID_CREDENTIALS') ||
                 displayMessage.toLowerCase().contains('invalid credentials')) {
               displayMessage = 'Invalid credentials, try again';
             } else {
-              displayMessage = displayMessage.replaceAll('Exception: ', '').trim();
+              displayMessage = displayMessage
+                  .replaceAll('Exception: ', '')
+                  .trim();
             }
 
             ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -93,15 +95,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Brand Logo
                     Image.asset(
                       'assets/images/app_logo.png',
                       height: 90,
                       width: 90,
                     ),
                     const SizedBox(height: 16),
-                    
-                    // RichText FieldTrack title
+
                     Center(
                       child: RichText(
                         text: TextSpan(
@@ -122,10 +122,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 40),
-                    
+
                     Text(
                       'Welcome back',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
                             fontWeight: FontWeight.bold,
                             fontSize: 30,
                             color: isDark ? Colors.white : AppColors.lightText,
@@ -137,13 +138,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       'Sign in to start your shift',
                       style: TextStyle(
                         fontSize: 15,
-                        color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.lightTextSecondary,
                       ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 36),
-                    
-                    // Fields
+
                     AuthTextField(
                       controller: _emailController,
                       labelText: 'Email',
@@ -153,7 +155,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (value == null || value.isEmpty) {
                           return 'Please enter your email';
                         }
-                        if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
+                        if (!RegExp(
+                          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                        ).hasMatch(value)) {
                           return 'Please enter a valid email address';
                         }
                         return null;
@@ -174,8 +178,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                     const SizedBox(height: 14),
-                    
-                    // Forgot Password
+
                     Align(
                       alignment: Alignment.centerRight,
                       child: GestureDetector(
@@ -186,7 +189,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 'Password recovery instructions have been sent to your email.',
                                 style: TextStyle(color: Colors.white),
                               ),
-                              backgroundColor: Color(0xFF475569), // Light grey / Slate
+                              backgroundColor: Color(0xFF475569),
                               behavior: SnackBarBehavior.floating,
                             ),
                           );
@@ -202,8 +205,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    
-                    // Submit button
+
                     BlocBuilder<AuthBloc, AuthState>(
                       builder: (context, state) {
                         return AuthButton(
@@ -214,20 +216,22 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                     const SizedBox(height: 28),
-                    
-                    // Route to register
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           "Don't have an account? ",
                           style: TextStyle(
-                            color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                            color: isDark
+                                ? AppColors.darkTextSecondary
+                                : AppColors.lightTextSecondary,
                             fontSize: 14,
                           ),
                         ),
                         GestureDetector(
-                          onTap: () => Navigator.of(context).pushNamed('/register'),
+                          onTap: () =>
+                              Navigator.of(context).pushNamed('/register'),
                           child: const Text(
                             'Register',
                             style: TextStyle(

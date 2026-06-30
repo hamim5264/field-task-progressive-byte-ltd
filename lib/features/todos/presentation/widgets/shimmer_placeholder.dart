@@ -38,9 +38,11 @@ class _ShimmerPlaceholderState extends State<ShimmerPlaceholder>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     final baseColor = isDark ? const Color(0xFF1E293B) : Colors.grey.shade200;
-    final highlightColor = isDark ? const Color(0xFF334155) : Colors.grey.shade100;
+    final highlightColor = isDark
+        ? const Color(0xFF334155)
+        : Colors.grey.shade100;
 
     return AnimatedBuilder(
       animation: _controller,

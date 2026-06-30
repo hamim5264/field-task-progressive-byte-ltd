@@ -22,7 +22,7 @@ class AuthButton extends StatelessWidget {
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.theme,
-          foregroundColor: AppColors.dark, // Dark text on teal button
+          foregroundColor: AppColors.dark,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),

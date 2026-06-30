@@ -38,5 +38,6 @@ class TodosLoadedState extends TodoState {
 
 class TodoErrorState extends TodoState {
   final String message;
+
   const TodoErrorState(this.message);
 }

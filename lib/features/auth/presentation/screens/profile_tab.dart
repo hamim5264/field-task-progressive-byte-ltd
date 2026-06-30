@@ -26,7 +26,6 @@ class ProfileTab extends StatefulWidget {
 
 class _ProfileTabState extends State<ProfileTab> {
   int _locationsCount = 0;
-  bool _notificationsEnabled = true;
 
   @override
   void initState() {
@@ -44,7 +43,6 @@ class _ProfileTabState extends State<ProfileTab> {
         }
         return false;
       }).length;
-      _notificationsEnabled = storage.isNotificationsEnabled();
     });
   }
 
@@ -70,7 +68,6 @@ class _ProfileTabState extends State<ProfileTab> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // Fetch dynamic task stats
     final todoBloc = context.watch<TodoBloc>();
     int completedCount = 0;
     int totalCount = 0;
@@ -80,11 +77,13 @@ class _ProfileTabState extends State<ProfileTab> {
       completedCount = todos.where((t) => t.isCompleted).length;
     }
 
-    // Fetch dynamic location stats
     final locationBloc = context.watch<LocationBloc>();
     int activeLocationsCount = 0;
     if (locationBloc.state is LocationsLoadedState) {
-      activeLocationsCount = (locationBloc.state as LocationsLoadedState).locations.where((l) => l.isActive).length;
+      activeLocationsCount = (locationBloc.state as LocationsLoadedState)
+          .locations
+          .where((l) => l.isActive)
+          .length;
     } else {
       activeLocationsCount = _locationsCount;
     }
@@ -113,7 +112,10 @@ class _ProfileTabState extends State<ProfileTab> {
               color: AppColors.theme,
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 20,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -128,7 +130,6 @@ class _ProfileTabState extends State<ProfileTab> {
                     ),
                     const SizedBox(height: 24),
 
-                    // User Info Card
                     ProfileHeaderCard(
                       name: name,
                       email: email,
@@ -137,7 +138,6 @@ class _ProfileTabState extends State<ProfileTab> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Stats Row
                     Row(
                       children: [
                         Expanded(
@@ -159,24 +159,20 @@ class _ProfileTabState extends State<ProfileTab> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Menu Options Card
                     ProfileMenuCard(
-                      notificationsEnabled: _notificationsEnabled,
-                      onNotificationsChanged: (val) async {
-                        final storage = getIt<LocalStorage>();
-                        await storage.setNotificationsEnabled(val);
-                        setState(() {
-                          _notificationsEnabled = val;
-                        });
+                      onEditProfileTap: () =>
+                          _showFeatureUnavailable('Edit profile'),
+                      onNotificationsTap: () =>
+                          Navigator.of(context).pushNamed('/notifications'),
+                      onSettingsTap: () async {
+                        await Navigator.of(context).pushNamed('/settings');
+                        _loadStats();
                       },
-                      onEditProfileTap: () => _showFeatureUnavailable('Edit profile'),
-                      onSettingsTap: () => _showFeatureUnavailable('Settings'),
                       onHelpSupportTap: _showHelpSupportDialog,
                       isDark: isDark,
                     ),
                     const SizedBox(height: 32),
 
-                    // Sign Out Button
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton(
@@ -185,7 +181,10 @@ class _ProfileTabState extends State<ProfileTab> {
                         },
                         style: OutlinedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 16),
-                          side: const BorderSide(color: Color(0xFFEF4444), width: 1.2),
+                          side: const BorderSide(
+                            color: Color(0xFFEF4444),
+                            width: 1.2,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                           ),

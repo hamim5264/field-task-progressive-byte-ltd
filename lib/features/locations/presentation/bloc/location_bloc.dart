@@ -24,7 +24,10 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     on<DeleteLocationEvent>(_onDeleteLocation);
   }
 
-  Future<void> _onLoadLocations(LoadLocationsEvent event, Emitter<LocationState> emit) async {
+  Future<void> _onLoadLocations(
+    LoadLocationsEvent event,
+    Emitter<LocationState> emit,
+  ) async {
     emit(LocationLoadingState());
     final result = await getLocationsUseCase();
     result.fold(
@@ -33,7 +36,10 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     );
   }
 
-  Future<void> _onAddLocationSubmitted(AddLocationSubmittedEvent event, Emitter<LocationState> emit) async {
+  Future<void> _onAddLocationSubmitted(
+    AddLocationSubmittedEvent event,
+    Emitter<LocationState> emit,
+  ) async {
     emit(LocationLoadingState());
     final result = await addLocationUseCase(
       name: event.name,
@@ -43,11 +49,16 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     );
     result.fold(
       (failure) => emit(LocationErrorState(failure.message)),
-      (_) => emit(const LocationActionSuccessState('Location added successfully!')),
+      (_) => emit(
+        const LocationActionSuccessState('Location added successfully!'),
+      ),
     );
   }
 
-  Future<void> _onUpdateLocationSubmitted(UpdateLocationSubmittedEvent event, Emitter<LocationState> emit) async {
+  Future<void> _onUpdateLocationSubmitted(
+    UpdateLocationSubmittedEvent event,
+    Emitter<LocationState> emit,
+  ) async {
     emit(LocationLoadingState());
     final result = await updateLocationUseCase(
       id: event.id,
@@ -59,16 +70,23 @@ class LocationBloc extends Bloc<LocationEvent, LocationState> {
     );
     result.fold(
       (failure) => emit(LocationErrorState(failure.message)),
-      (_) => emit(const LocationActionSuccessState('Location updated successfully!')),
+      (_) => emit(
+        const LocationActionSuccessState('Location updated successfully!'),
+      ),
     );
   }
 
-  Future<void> _onDeleteLocation(DeleteLocationEvent event, Emitter<LocationState> emit) async {
+  Future<void> _onDeleteLocation(
+    DeleteLocationEvent event,
+    Emitter<LocationState> emit,
+  ) async {
     emit(LocationLoadingState());
     final result = await deleteLocationUseCase(event.id);
     result.fold(
       (failure) => emit(LocationErrorState(failure.message)),
-      (_) => emit(const LocationActionSuccessState('Location deleted successfully!')),
+      (_) => emit(
+        const LocationActionSuccessState('Location deleted successfully!'),
+      ),
     );
   }
 }

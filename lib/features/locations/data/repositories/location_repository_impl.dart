@@ -23,21 +23,26 @@ class LocationRepositoryImpl implements LocationRepository {
     try {
       if (await networkInfo.isConnected) {
         final remoteModels = await remoteDataSource.getLocations();
-        // Update local cache
         final jsonList = remoteModels.map((m) => m.toJson()).toList();
         await localStorage.cacheLocations(jsonList);
         return Right(remoteModels);
       } else {
-        // Retrieve from cache
         final cachedJson = localStorage.getCachedLocations();
-        final cachedList = cachedJson.map((json) => LocationModel.fromJson(Map<String, dynamic>.from(json))).toList();
+        final cachedList = cachedJson
+            .map(
+              (json) => LocationModel.fromJson(Map<String, dynamic>.from(json)),
+            )
+            .toList();
         return Right(cachedList);
       }
     } catch (e) {
-      // Fallback to cache on error
       final cachedJson = localStorage.getCachedLocations();
       if (cachedJson.isNotEmpty) {
-        final cachedList = cachedJson.map((json) => LocationModel.fromJson(Map<String, dynamic>.from(json))).toList();
+        final cachedList = cachedJson
+            .map(
+              (json) => LocationModel.fromJson(Map<String, dynamic>.from(json)),
+            )
+            .toList();
         return Right(cachedList);
       }
       return Left(ServerFailure(e.toString()));
@@ -53,9 +58,11 @@ class LocationRepositoryImpl implements LocationRepository {
   }) async {
     try {
       if (!await networkInfo.isConnected) {
-        return const Left(NetworkFailure('No internet connection. Cannot add location.'));
+        return const Left(
+          NetworkFailure('No internet connection. Cannot add location.'),
+        );
       }
-      
+
       final remoteModel = await remoteDataSource.addLocation(
         name: name,
         latitude: latitude,
@@ -63,7 +70,6 @@ class LocationRepositoryImpl implements LocationRepository {
         radiusM: radiusM,
       );
 
-      // Refresh cache
       await _syncCacheWithRemote();
       return Right(remoteModel);
     } catch (e) {
@@ -82,7 +88,9 @@ class LocationRepositoryImpl implements LocationRepository {
   }) async {
     try {
       if (!await networkInfo.isConnected) {
-        return const Left(NetworkFailure('No internet connection. Cannot update location.'));
+        return const Left(
+          NetworkFailure('No internet connection. Cannot update location.'),
+        );
       }
 
       final remoteModel = await remoteDataSource.updateLocation(
@@ -94,7 +102,6 @@ class LocationRepositoryImpl implements LocationRepository {
         isActive: isActive,
       );
 
-      // Refresh cache
       await _syncCacheWithRemote();
       return Right(remoteModel);
     } catch (e) {
@@ -106,12 +113,13 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<Either<Failure, void>> deleteLocation(String id) async {
     try {
       if (!await networkInfo.isConnected) {
-        return const Left(NetworkFailure('No internet connection. Cannot delete location.'));
+        return const Left(
+          NetworkFailure('No internet connection. Cannot delete location.'),
+        );
       }
 
       await remoteDataSource.deleteLocation(id);
-      
-      // Refresh cache
+
       await _syncCacheWithRemote();
       return const Right(null);
     } catch (e) {

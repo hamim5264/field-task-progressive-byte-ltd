@@ -42,7 +42,9 @@ class TodoFilterRow extends StatelessWidget {
       },
       selectedColor: AppColors.theme,
       labelStyle: TextStyle(
-        color: isSelected ? Colors.white : (isDark ? Colors.white : Colors.black),
+        color: isSelected
+            ? Colors.white
+            : (isDark ? Colors.white : Colors.black),
         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

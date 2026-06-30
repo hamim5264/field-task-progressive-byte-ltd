@@ -13,7 +13,8 @@ class TodoRepositoryImpl implements TodoRepository {
   final LocalStorage localStorage;
   final NetworkInfo networkInfo;
 
-  final StreamController<bool> _syncStateController = StreamController<bool>.broadcast();
+  final StreamController<bool> _syncStateController =
+      StreamController<bool>.broadcast();
 
   TodoRepositoryImpl({
     required this.remoteDataSource,
@@ -30,38 +31,35 @@ class TodoRepositoryImpl implements TodoRepository {
       List<TodoModel> todosList;
       if (await networkInfo.isConnected) {
         todosList = await remoteDataSource.getTodos();
-        // Update local cache
         final jsonList = todosList.map((t) => t.toJson()).toList();
         await localStorage.cacheTodos(jsonList);
       } else {
-        // Read cached list
         final cached = localStorage.getCachedTodos();
-        todosList = cached.map((json) => TodoModel.fromJson(Map<String, dynamic>.from(json))).toList();
+        todosList = cached
+            .map((json) => TodoModel.fromJson(Map<String, dynamic>.from(json)))
+            .toList();
       }
 
-      // Apply pending offline updates on top of the list so UI stays consistent
       final syncQueue = localStorage.getSyncQueue();
       final Map<String, Map<String, dynamic>> queueMap = {
-        for (var action in syncQueue) action['todo_id'].toString(): action
+        for (var action in syncQueue) action['todo_id'].toString(): action,
       };
 
       final List<Todo> mergedList = todosList.map((todo) {
         if (queueMap.containsKey(todo.id)) {
           final isCompleted = queueMap[todo.id]!['is_completed'] as bool;
-          return todo.copyWith(
-            isCompleted: isCompleted,
-            isPendingSync: true,
-          );
+          return todo.copyWith(isCompleted: isCompleted, isPendingSync: true);
         }
         return todo;
       }).toList();
 
       return Right(mergedList);
     } catch (e) {
-      // Fallback to cache on error
       final cached = localStorage.getCachedTodos();
       if (cached.isNotEmpty) {
-        final cachedList = cached.map((json) => TodoModel.fromJson(Map<String, dynamic>.from(json))).toList();
+        final cachedList = cached
+            .map((json) => TodoModel.fromJson(Map<String, dynamic>.from(json)))
+            .toList();
         return Right(cachedList);
       }
       return Left(ServerFailure(e.toString()));
@@ -69,10 +67,12 @@ class TodoRepositoryImpl implements TodoRepository {
   }
 
   @override
-  Future<Either<Failure, Todo>> toggleTodo({required String id, required bool isCompleted}) async {
+  Future<Either<Failure, Todo>> toggleTodo({
+    required String id,
+    required bool isCompleted,
+  }) async {
     final updatedAt = DateTime.now().toUtc().toIso8601String();
-    
-    // Read from cache to update it immediately
+
     final cached = localStorage.getCachedTodos();
     final updatedCacheList = cached.map((json) {
       final map = Map<String, dynamic>.from(json);
@@ -92,17 +92,14 @@ class TodoRepositoryImpl implements TodoRepository {
           updatedAt: updatedAt,
         );
         return Right(updatedTodo);
-      } catch (_) {
-        // Fallback to queuing offline action if API call fails
-      }
+      } catch (_) {}
     }
 
-    // Offline flow
     await localStorage.enqueueSyncAction(id, isCompleted, updatedAt);
-    
+
     final offlineTodo = Todo(
       id: id,
-      title: '', // Not strictly needed for toggling state representation
+      title: '',
       description: '',
       isCompleted: isCompleted,
       updatedAt: updatedAt,
@@ -122,14 +119,13 @@ class TodoRepositoryImpl implements TodoRepository {
     }
 
     try {
-      _syncStateController.add(true); // Broadcasting syncing state
+      _syncStateController.add(true);
       await remoteDataSource.syncTodos(queue);
       await localStorage.clearSyncQueue();
-      
-      // Pull fresh data to make sure local cache matches server state
+
       final freshList = await remoteDataSource.getTodos();
       await localStorage.cacheTodos(freshList.map((t) => t.toJson()).toList());
-      
+
       _syncStateController.add(false);
       return const Right(null);
     } catch (e) {

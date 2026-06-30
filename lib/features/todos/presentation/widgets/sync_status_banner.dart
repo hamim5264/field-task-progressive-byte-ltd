@@ -19,7 +19,7 @@ class SyncStatusBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     if (isSyncing) {
       return Container(
-        color: AppColors.theme.withOpacity(0.15),
+        color: AppColors.theme.withValues(alpha: 0.15),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: const Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -48,12 +48,16 @@ class SyncStatusBanner extends StatelessWidget {
 
     if (isOffline) {
       return Container(
-        color: Colors.amber.shade900.withOpacity(0.15),
+        color: Colors.amber.shade900.withValues(alpha: 0.15),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.wifi_off_outlined, color: Colors.amber.shade700, size: 18),
+            Icon(
+              Icons.wifi_off_outlined,
+              color: Colors.amber.shade700,
+              size: 18,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -72,7 +76,7 @@ class SyncStatusBanner extends StatelessWidget {
 
     if (pendingCount > 0) {
       return Container(
-        color: AppColors.theme.withOpacity(0.1),
+        color: AppColors.theme.withValues(alpha: 0.1),
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -97,7 +101,10 @@ class SyncStatusBanner extends StatelessWidget {
                 ),
               ),
               style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),

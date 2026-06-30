@@ -9,23 +9,21 @@ class UserModel extends User {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
-    // Sometimes values are nested inside a "data" object, or flat. Handle both.
     final userJson = json['user'] ?? json['data']?['user'] ?? json;
-    
+
     return UserModel(
       id: userJson['id']?.toString() ?? userJson['_id']?.toString() ?? '',
       email: userJson['email'] ?? '',
-      fullName: userJson['full_name'] ?? userJson['fullName'] ?? userJson['name'] ?? '',
+      fullName:
+          userJson['full_name'] ??
+          userJson['fullName'] ??
+          userJson['name'] ??
+          '',
       role: userJson['role'] ?? 'field_user',
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'email': email,
-      'full_name': fullName,
-      'role': role,
-    };
+    return {'id': id, 'email': email, 'full_name': fullName, 'role': role};
   }
 }

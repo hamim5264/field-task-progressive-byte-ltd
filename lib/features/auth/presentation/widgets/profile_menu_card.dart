@@ -2,18 +2,16 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class ProfileMenuCard extends StatelessWidget {
-  final bool notificationsEnabled;
-  final ValueChanged<bool> onNotificationsChanged;
   final VoidCallback onEditProfileTap;
+  final VoidCallback onNotificationsTap;
   final VoidCallback onSettingsTap;
   final VoidCallback onHelpSupportTap;
   final bool isDark;
 
   const ProfileMenuCard({
     super.key,
-    required this.notificationsEnabled,
-    required this.onNotificationsChanged,
     required this.onEditProfileTap,
+    required this.onNotificationsTap,
     required this.onSettingsTap,
     required this.onHelpSupportTap,
     required this.isDark,
@@ -28,7 +26,7 @@ class ProfileMenuCard extends StatelessWidget {
         border: isDark ? null : Border.all(color: Colors.grey.shade100),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(isDark ? 0.2 : 0.04),
+            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -43,12 +41,11 @@ class ProfileMenuCard extends StatelessWidget {
             onTap: onEditProfileTap,
           ),
           _buildDivider(isDark),
-          _buildToggleMenuItem(
+          _buildMenuItem(
             icon: Icons.notifications_none_rounded,
             title: 'Notifications',
-            value: notificationsEnabled,
             isDark: isDark,
-            onChanged: onNotificationsChanged,
+            onTap: onNotificationsTap,
           ),
           _buildDivider(isDark),
           _buildMenuItem(
@@ -84,14 +81,18 @@ class ProfileMenuCard extends StatelessWidget {
           children: [
             Container(
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                color: isDark
+                    ? const Color(0xFF1E293B)
+                    : const Color(0xFFF1F5F9),
                 borderRadius: BorderRadius.circular(10),
               ),
               padding: const EdgeInsets.all(8),
               child: Icon(
                 icon,
                 size: 20,
-                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569),
+                color: isDark
+                    ? const Color(0xFF94A3B8)
+                    : const Color(0xFF475569),
               ),
             ),
             const SizedBox(width: 16),
@@ -112,51 +113,6 @@ class ProfileMenuCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildToggleMenuItem({
-    required IconData icon,
-    required String title,
-    required bool value,
-    required bool isDark,
-    required ValueChanged<bool> onChanged,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      child: Row(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            padding: const EdgeInsets.all(8),
-            child: Icon(
-              icon,
-              size: 20,
-              color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                fontFamily: 'Inter',
-                color: isDark ? Colors.white : Colors.black,
-              ),
-            ),
-          ),
-          Switch.adaptive(
-            value: value,
-            activeColor: AppColors.theme,
-            onChanged: onChanged,
-          ),
-        ],
       ),
     );
   }

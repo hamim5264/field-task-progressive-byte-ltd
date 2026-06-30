@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../get_it_setup.dart';
@@ -7,6 +8,9 @@ class NotificationManager {
   final FlutterLocalNotificationsPlugin _plugin;
   static const String channelId = 'geofence_channel';
   static const String channelName = 'Geofence Entry Notifications';
+
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
 
   NotificationManager(this._plugin);
 
@@ -18,12 +22,21 @@ class NotificationManager {
       requestSoundPermission: true,
     );
 
-    const initSettings = InitializationSettings(android: androidInit, iOS: iosInit);
-    await _plugin.initialize(initSettings);
+    const initSettings = InitializationSettings(
+      android: androidInit,
+      iOS: iosInit,
+    );
+    await _plugin.initialize(
+      initSettings,
+      onDidReceiveNotificationResponse: (NotificationResponse response) {
+        navigatorKey.currentState?.pushNamed('/notifications');
+      },
+    );
 
-    // Create the notification channel for Android
     final androidChannel = _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (androidChannel != null) {
       await androidChannel.createNotificationChannel(
         const AndroidNotificationChannel(
@@ -36,10 +49,14 @@ class NotificationManager {
     }
   }
 
-  Future<void> showNotification({required int id, required String title, required String body}) async {
+  Future<void> showNotification({
+    required int id,
+    required String title,
+    required String body,
+  }) async {
     final storage = getIt<LocalStorage>();
     if (!storage.isNotificationsEnabled()) {
-      return; // Respect settings toggle
+      return;
     }
     const androidDetails = AndroidNotificationDetails(
       channelId,
@@ -53,7 +70,10 @@ class NotificationManager {
       presentSound: true,
     );
 
-    const platformDetails = NotificationDetails(android: androidDetails, iOS: iosDetails);
+    const platformDetails = NotificationDetails(
+      android: androidDetails,
+      iOS: iosDetails,
+    );
     await _plugin.show(id, title, body, platformDetails);
   }
 }

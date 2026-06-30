@@ -9,6 +9,7 @@ import 'core/database/local_storage.dart';
 import 'core/network/network_info.dart';
 import 'core/notifications/notification_manager.dart';
 import 'core/services/geofence_service.dart';
+import 'core/theme/theme_mode_notifier.dart';
 
 // Features - Auth
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
@@ -42,74 +43,100 @@ import 'features/todos/presentation/bloc/todo_bloc.dart';
 final getIt = GetIt.instance;
 
 Future<void> setupDependencyInjection() async {
-  // --- External Dependencies ---
+  // External Dependencies
   getIt.registerLazySingleton<Dio>(() => Dio());
-  getIt.registerLazySingleton<FlutterSecureStorage>(() => const FlutterSecureStorage());
-  getIt.registerLazySingleton<FlutterLocalNotificationsPlugin>(() => FlutterLocalNotificationsPlugin());
+  getIt.registerLazySingleton<FlutterSecureStorage>(
+    () => const FlutterSecureStorage(),
+  );
+  getIt.registerLazySingleton<FlutterLocalNotificationsPlugin>(
+    () => FlutterLocalNotificationsPlugin(),
+  );
   getIt.registerLazySingleton<Connectivity>(() => Connectivity());
 
-  // --- Core Services ---
+  // Core Services
   getIt.registerLazySingleton<LocalStorage>(() => LocalStorage(getIt()));
   getIt.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(getIt()));
-  getIt.registerLazySingleton<NotificationManager>(() => NotificationManager(getIt()));
+  getIt.registerLazySingleton<NotificationManager>(
+    () => NotificationManager(getIt()),
+  );
   getIt.registerLazySingleton<ApiClient>(() => ApiClient(getIt(), getIt()));
-  getIt.registerLazySingleton<GeofenceService>(() => GeofenceService(
-        localStorage: getIt(),
-        notificationManager: getIt(),
-      ));
+  getIt.registerLazySingleton<ThemeModeNotifier>(
+    () => ThemeModeNotifier(getIt()),
+  );
+  getIt.registerLazySingleton<GeofenceService>(
+    () => GeofenceService(localStorage: getIt(), notificationManager: getIt()),
+  );
 
-  // --- Feature: Auth ---
-  getIt.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
-        remoteDataSource: getIt(),
-        localStorage: getIt(),
-        networkInfo: getIt(),
-      ));
+  // Feature: Auth
+  getIt.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(getIt()),
+  );
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(
+      remoteDataSource: getIt(),
+      localStorage: getIt(),
+      networkInfo: getIt(),
+    ),
+  );
   getIt.registerLazySingleton(() => LoginUseCase(getIt()));
   getIt.registerLazySingleton(() => RegisterUseCase(getIt()));
   getIt.registerLazySingleton(() => LogoutUseCase(getIt()));
   getIt.registerLazySingleton(() => GetCurrentUserUseCase(getIt()));
-  getIt.registerFactory(() => AuthBloc(
-        loginUseCase: getIt(),
-        registerUseCase: getIt(),
-        logoutUseCase: getIt(),
-        getCurrentUserUseCase: getIt(),
-      ));
+  getIt.registerFactory(
+    () => AuthBloc(
+      loginUseCase: getIt(),
+      registerUseCase: getIt(),
+      logoutUseCase: getIt(),
+      getCurrentUserUseCase: getIt(),
+    ),
+  );
 
-  // --- Feature: Locations ---
-  getIt.registerLazySingleton<LocationRemoteDataSource>(() => LocationRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<LocationRepository>(() => LocationRepositoryImpl(
-        remoteDataSource: getIt(),
-        localStorage: getIt(),
-        networkInfo: getIt(),
-      ));
+  // Feature: Locations
+  getIt.registerLazySingleton<LocationRemoteDataSource>(
+    () => LocationRemoteDataSourceImpl(getIt()),
+  );
+  getIt.registerLazySingleton<LocationRepository>(
+    () => LocationRepositoryImpl(
+      remoteDataSource: getIt(),
+      localStorage: getIt(),
+      networkInfo: getIt(),
+    ),
+  );
   getIt.registerLazySingleton(() => GetLocationsUseCase(getIt()));
   getIt.registerLazySingleton(() => AddLocationUseCase(getIt()));
   getIt.registerLazySingleton(() => UpdateLocationUseCase(getIt()));
   getIt.registerLazySingleton(() => DeleteLocationUseCase(getIt()));
-  getIt.registerFactory(() => LocationBloc(
-        getLocationsUseCase: getIt(),
-        addLocationUseCase: getIt(),
-        updateLocationUseCase: getIt(),
-        deleteLocationUseCase: getIt(),
-      ));
+  getIt.registerFactory(
+    () => LocationBloc(
+      getLocationsUseCase: getIt(),
+      addLocationUseCase: getIt(),
+      updateLocationUseCase: getIt(),
+      deleteLocationUseCase: getIt(),
+    ),
+  );
 
-  // --- Feature: Todos ---
-  getIt.registerLazySingleton<TodoRemoteDataSource>(() => TodoRemoteDataSourceImpl(getIt()));
-  getIt.registerLazySingleton<TodoRepository>(() => TodoRepositoryImpl(
-        remoteDataSource: getIt(),
-        localStorage: getIt(),
-        networkInfo: getIt(),
-      ));
+  // Feature: Todos
+  getIt.registerLazySingleton<TodoRemoteDataSource>(
+    () => TodoRemoteDataSourceImpl(getIt()),
+  );
+  getIt.registerLazySingleton<TodoRepository>(
+    () => TodoRepositoryImpl(
+      remoteDataSource: getIt(),
+      localStorage: getIt(),
+      networkInfo: getIt(),
+    ),
+  );
   getIt.registerLazySingleton(() => GetTodosUseCase(getIt()));
   getIt.registerLazySingleton(() => ToggleTodoUseCase(getIt()));
   getIt.registerLazySingleton(() => SyncPendingTodosUseCase(getIt()));
-  getIt.registerFactory(() => TodoBloc(
-        getTodosUseCase: getIt(),
-        toggleTodoUseCase: getIt(),
-        syncPendingTodosUseCase: getIt(),
-        repository: getIt(),
-        networkInfo: getIt(),
-        localStorage: getIt(),
-      ));
+  getIt.registerFactory(
+    () => TodoBloc(
+      getTodosUseCase: getIt(),
+      toggleTodoUseCase: getIt(),
+      syncPendingTodosUseCase: getIt(),
+      repository: getIt(),
+      networkInfo: getIt(),
+      localStorage: getIt(),
+    ),
+  );
 }

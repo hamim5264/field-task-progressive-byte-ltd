@@ -8,7 +8,10 @@ class LoginUseCase {
 
   LoginUseCase(this.repository);
 
-  Future<Either<Failure, User>> call({required String email, required String password}) {
+  Future<Either<Failure, User>> call({
+    required String email,
+    required String password,
+  }) {
     return repository.login(email: email, password: password);
   }
 }

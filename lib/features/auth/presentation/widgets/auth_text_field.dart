@@ -35,21 +35,21 @@ class _AuthTextFieldState extends State<AuthTextField> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Label above the text field
         Text(
           widget.labelText,
           style: TextStyle(
-            color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+            color: isDark
+                ? AppColors.darkTextSecondary
+                : AppColors.lightTextSecondary,
             fontSize: 14,
             fontWeight: FontWeight.w500,
           ),
         ),
         const SizedBox(height: 6),
-        // TextFormField
         TextFormField(
           controller: widget.controller,
           obscureText: widget.isPassword ? _obscureText : false,
@@ -62,15 +62,19 @@ class _AuthTextFieldState extends State<AuthTextField> {
             hintText: widget.hintText,
             hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
             prefixIcon: Icon(
-              widget.prefixIcon, 
-              color: isDark ? const Color(0xFF64748B) : Colors.grey.shade500, 
+              widget.prefixIcon,
+              color: isDark ? const Color(0xFF64748B) : Colors.grey.shade500,
               size: 20,
             ),
             suffixIcon: widget.isPassword
                 ? IconButton(
                     icon: Icon(
-                      _obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                      color: isDark ? const Color(0xFF64748B) : Colors.grey.shade500,
+                      _obscureText
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: isDark
+                          ? const Color(0xFF64748B)
+                          : Colors.grey.shade500,
                       size: 20,
                     ),
                     onPressed: () {
@@ -82,7 +86,10 @@ class _AuthTextFieldState extends State<AuthTextField> {
                 : null,
             filled: true,
             fillColor: isDark ? AppColors.darkCard : AppColors.lightCard,
-            contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 16,
+              horizontal: 20,
+            ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
               borderSide: BorderSide(

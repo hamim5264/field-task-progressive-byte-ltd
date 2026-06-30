@@ -50,7 +50,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(isDark ? 0.35 : 0.08),
+                  color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.08),
                   blurRadius: 16,
                   offset: const Offset(0, 4),
                 ),
@@ -62,7 +62,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 bottomRight: Radius.circular(24),
               ),
               child: SizedBox(
-                height: 78, // Increased Height
+                height: 78,
                 child: BottomNavigationBar(
                   currentIndex: _currentIndex,
                   onTap: (index) {
@@ -72,7 +72,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   },
                   elevation: 0,
                   selectedItemColor: AppColors.theme,
-                  unselectedItemColor: isDark ? const Color(0xFF64748B) : Colors.grey.shade500,
+                  unselectedItemColor: isDark
+                      ? const Color(0xFF64748B)
+                      : Colors.grey.shade500,
                   backgroundColor: Colors.transparent,
                   type: BottomNavigationBarType.fixed,
                   selectedFontSize: 12,
